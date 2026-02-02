@@ -16,12 +16,14 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy game files
-COPY main.py .
-COPY mobile_controls.py .
+# Copy all game files
+COPY *.py .
+COPY *.ttf *.otf ./
+COPY graphics/ ./graphics/
+COPY map/ ./map/
 
 # Set display for virtual framebuffer
 ENV DISPLAY=:99
 
 # Run Xvfb in background and execute the game
-CMD ["bash", "-c", "Xvfb :99 -screen 0 1280x720x24 & sleep 1 && python main.py --players 4 --seed 123 --mode jam"]
+CMD ["bash", "-c", "Xvfb :99 -screen 0 1280x720x24 & sleep 1 && python main.py --players 1 --seed 123 --mode jam"]

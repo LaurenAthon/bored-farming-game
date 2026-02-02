@@ -1,7 +1,7 @@
 {
-  "id": "mg-YYY",
-  "name": "Pygame Template",
+  "id": "mg-bored-game",
+  "name": "Bored Game - Stardew Valley Style",
   "type": "pygame",
-  "players": 1,
+  "players": 4,
   "entry": "main.py"
 }
